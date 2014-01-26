@@ -1,7 +1,7 @@
 Summary:        Netscape Portable Runtime
 Name:           nspr
-Version:        4.10
-Release:        3%{?dist}
+Version:        4.10.2
+Release:        4%{?dist}
 License:        MPLv2.0
 URL:            http://www.mozilla.org/projects/nspr/
 Group:          System Environment/Libraries
@@ -15,6 +15,8 @@ Source0:        %{name}-%{version}.tar.bz2
 Source1:        nspr-config.xml
 
 Patch1:         nspr-config-pc.patch
+# Upstream: https://bugzilla.mozilla.org/show_bug.cgi?id=853902
+Patch2:         nspr-561901.patch
 
 %description
 NSPR provides platform independence for non-GUI operating system 
@@ -45,7 +47,8 @@ Header files for doing development with the Netscape Portable Runtime.
 # that go into nspr.pc for pkg-config.
 
 cp ./nspr/config/nspr-config.in ./nspr/config/nspr-config-pc.in
-%patch1 -p0 -b flags
+%patch1 -p0 -b .flags
+%patch2 -p0
 
 %build
 
@@ -139,6 +142,25 @@ done
 %{_mandir}/man*/*
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 4.10.2-4
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 4.10.2-3
+- Mass rebuild 2013-12-27
+
+* Fri Nov 29 2013 Elio Maldonado <emaldona@redhat.com> - 4.10.2-2
+- Restore previously used s390x patch as it isn't upstream yet
+- Related: rhbz#1031465 - CVE-2013-5607
+
+* Sat Nov 23 2013 Elio Maldonado <emaldona@redhat.com> - 4.10.2-1
+- Update to NSPR_4_10_2_RTM
+- Avoid unsigned integer wrapping in PL_ArenaAllocate
+- Resolves: rhbz#1031465 - CVE-2013-5607
+
+* Fri Nov 22 2013 Elio Maldonado <emaldona@redhat.com> - 4.10-4
+- Avoid unsigned integer wrapping in PL_ArenaAllocate
+- Resolves: rhbz#1031465
+
 * Fri Aug 02 2013 Elio Maldonado <emaldona@redhat.com> - 4.10-3
 - Update information on the provenance of the upstream sources
 
