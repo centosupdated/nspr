@@ -1,7 +1,7 @@
 Summary:        Netscape Portable Runtime
 Name:           nspr
-Version:        4.10.2
-Release:        4%{?dist}
+Version:        4.10.6
+Release:        1%{?dist}
 License:        MPLv2.0
 URL:            http://www.mozilla.org/projects/nspr/
 Group:          System Environment/Libraries
@@ -142,6 +142,10 @@ done
 %{_mandir}/man*/*
 
 %changelog
+* Tue Jul 08 2014 Elio Maldonado <emaldona@redhat.com> - 4.10.6-1
+- Rebase to nspr-4.10.6
+- Resolves: Bug 1116201
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 4.10.2-4
 - Mass rebuild 2014-01-24
 
