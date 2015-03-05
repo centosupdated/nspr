@@ -1,7 +1,7 @@
 Summary:        Netscape Portable Runtime
 Name:           nspr
 Version:        4.10.6
-Release:        1%{?dist}
+Release:        3%{?dist}
 License:        MPLv2.0
 URL:            http://www.mozilla.org/projects/nspr/
 Group:          System Environment/Libraries
@@ -11,7 +11,7 @@ Conflicts:      filesystem < 3
 # Sources available at https://ftp.mozilla.org/pub/mozilla.org/nspr/releases/
 # When hg tag based snapshots are being used, refer to documentation at
 # https://wiki.mozilla.org/NSS:UsingHG and check out https://hg.mozilla.org/projects/nspr
-Source0:        %{name}-%{version}.tar.bz2
+Source0:        %{name}-%{version}.tar.gz
 Source1:        nspr-config.xml
 
 Patch1:         nspr-config-pc.patch
@@ -56,11 +56,12 @@ cp ./nspr/config/nspr-config.in ./nspr/config/nspr-config-pc.in
 LDFLAGS+=-Wl,-z,relro
 export LDFLAGS
 
-./nspr/configure \
+%define _configure ./nspr/configure
+%configure \
                  --prefix=%{_prefix} \
                  --libdir=%{_libdir} \
                  --includedir=%{_includedir}/nspr4 \
-%ifarch x86_64 ppc64 ia64 s390x sparc64 aarch64
+%if %{__isa_bits} == 64
                  --enable-64bit \
 %endif
 %ifarch armv7l armv7hl armv7nhl
@@ -142,9 +143,17 @@ done
 %{_mandir}/man*/*
 
 %changelog
+* Mon Dec 01 2014 Elio Maldonado <emaldona@redhat.com> - 4.10.6-3
+- Restore s390x related patch as it hasn't been applied upstream yet
+- Resolves: Bug 1103250 - Rebase RHEL 7.1 to NSPR 4.10.6 (for FF 31)
+
+* Tue Aug 05 2014 Elio Maldonado <emaldona@redhat.com> 4.10.6-2
+- Generic 32/64 bit platform detection (fix ppc64le build)
+- Resolves: Bug 1126243 - Ensure nspr is built for 64 bit on ppc64le
+
 * Tue Jul 08 2014 Elio Maldonado <emaldona@redhat.com> - 4.10.6-1
 - Rebase to nspr-4.10.6
-- Resolves: Bug 1116201
+- Resolves: Bug 1103250 - Rebase RHEL 7.1 to NSPR 4.10.6 (for FF 31)
 
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 4.10.2-4
 - Mass rebuild 2014-01-24
