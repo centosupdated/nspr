@@ -1,7 +1,7 @@
 Summary:        Netscape Portable Runtime
 Name:           nspr
-Version:        4.10.6
-Release:        3%{?dist}
+Version:        4.10.8
+Release:        1%{?dist}
 License:        MPLv2.0
 URL:            http://www.mozilla.org/projects/nspr/
 Group:          System Environment/Libraries
@@ -143,6 +143,9 @@ done
 %{_mandir}/man*/*
 
 %changelog
+* Mon Apr 13 2015 Elio Maldonado <emaldona@redhat.com> - 4.10.8-1
+- Resolves: Bug 1211372 - Rebase nspr to 4.10.8 for Firefox 38 ESR [RHEL7.1]
+
 * Mon Dec 01 2014 Elio Maldonado <emaldona@redhat.com> - 4.10.6-3
 - Restore s390x related patch as it hasn't been applied upstream yet
 - Resolves: Bug 1103250 - Rebase RHEL 7.1 to NSPR 4.10.6 (for FF 31)
