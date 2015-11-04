@@ -1,7 +1,7 @@
 Summary:        Netscape Portable Runtime
 Name:           nspr
 Version:        4.10.8
-Release:        1%{?dist}
+Release:        2%{?dist}
 License:        MPLv2.0
 URL:            http://www.mozilla.org/projects/nspr/
 Group:          System Environment/Libraries
@@ -17,6 +17,8 @@ Source1:        nspr-config.xml
 Patch1:         nspr-config-pc.patch
 # Upstream: https://bugzilla.mozilla.org/show_bug.cgi?id=853902
 Patch2:         nspr-561901.patch
+# Upstream: https://bugzilla.mozilla.org/show_bug.cgi?id=1205157
+Patch3:         nspr-4.10.10-security-fix.patch
 
 %description
 NSPR provides platform independence for non-GUI operating system 
@@ -49,6 +51,9 @@ Header files for doing development with the Netscape Portable Runtime.
 cp ./nspr/config/nspr-config.in ./nspr/config/nspr-config-pc.in
 %patch1 -p0 -b .flags
 %patch2 -p0
+pushd nspr
+%patch3 -p1 -b .1269362
+popd
 
 %build
 
@@ -143,6 +148,10 @@ done
 %{_mandir}/man*/*
 
 %changelog
+* Fri Oct 16 2015 Elio Maldonado <emaldona@redhat.com> - 4.10.8-2
+- Resolves: Bug 1269362 - CVE-2015-7183
+- nspr: heap-buffer overflow in PL_ARENA_ALLOCATE can lead to crash (under ASAN), potential memory corruption
+
 * Mon Apr 13 2015 Elio Maldonado <emaldona@redhat.com> - 4.10.8-1
 - Resolves: Bug 1211372 - Rebase nspr to 4.10.8 for Firefox 38 ESR [RHEL7.1]
 
