@@ -1,6 +1,6 @@
 Summary:        Netscape Portable Runtime
 Name:           nspr
-Version:        4.17.0
+Version:        4.19.0
 Release:        1%{?dist}
 License:        MPLv2.0
 URL:            http://www.mozilla.org/projects/nspr/
@@ -145,6 +145,12 @@ done
 %{_mandir}/man*/*
 
 %changelog
+* Mon Mar  5 2018 Daiki Ueno <dueno@redhat.com> - 4.19.0-1
+- Rebase to NSPR 4.19
+
+* Thu Mar  1 2018 Daiki Ueno <dueno@redhat.com> - 4.19.0-0.1.beta
+- Rebase to NSPR 4.19 BETA
+
 * Fri Oct  6 2017 Daiki Ueno <dueno@redhat.com> - 4.17.0-1
 - Rebase to NSPR 4.17
 
