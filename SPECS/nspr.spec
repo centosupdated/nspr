@@ -1,4 +1,4 @@
-%global nspr_version 4.21.0
+%global nspr_version 4.25.0
 
 # The upstream omits the trailing ".0", while we need it for
 # consistency with the pkg-config version:
@@ -11,7 +11,7 @@ rpm.define(string.format("nspr_archive_version %s",
 Summary:        Netscape Portable Runtime
 Name:           nspr
 Version:        %{nspr_version}
-Release:        1%{?dist}
+Release:        2%{?dist}
 License:        MPLv2.0
 URL:            http://www.mozilla.org/projects/nspr/
 Group:          System Environment/Libraries
@@ -155,6 +155,12 @@ done
 %{_mandir}/man*/*
 
 %changelog
+* Mon Jul 20 2020 Daiki Ueno <dueno@redhat.com> - 4.25.0-2
+- Rebuild to fix wrong dist tag
+
+* Thu Jun 11 2020 Daiki Ueno <dueno@redhat.com> - 4.25.0-1
+- Rebase to NSPR 4.25
+
 * Wed Mar 20 2019 Daiki Ueno <dueno@redhat.com> - 4.21.0-1
 - Rebase to NSPR 4.21
 
