@@ -1,4 +1,4 @@
-%global nspr_version 4.21.0
+%global nspr_version 4.25.0
 
 # The upstream omits the trailing ".0", while we need it for
 # consistency with the pkg-config version:
@@ -152,10 +152,16 @@ done
 %{_mandir}/man*/*
 
 %changelog
+* Mon Jun 29 2020 Daiki Ueno <dueno@redhat.com> - 4.25.0-2
+- Rebuild
+
+* Fri Jun  5 2020 Daiki Ueno <dueno@redhat.com> - 4.25.0-1
+- Update to NSPR 4.25
+
 * Fri May 24 2019 Daiki Ueno <dueno@redhat.com> - 4.21.0-2
 - Rebuild
 
-* Thu May 23 2019 Daiki Ueno <dueno@redhat.com> - 4.21.0-1
+* Fri May 24 2019 Daiki Ueno <dueno@redhat.com> - 4.21.0-1
 - Update to NSPR 4.21
 
 * Wed Oct  3 2018 Daiki Ueno <dueno@redhat.com> - 4.20.0-2
