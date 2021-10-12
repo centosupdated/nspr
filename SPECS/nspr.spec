@@ -1,4 +1,4 @@
-%global nspr_version 4.25.0
+%global nspr_version 4.32.0
 
 # The upstream omits the trailing ".0", while we need it for
 # consistency with the pkg-config version:
@@ -11,9 +11,9 @@ rpm.define(string.format("nspr_archive_version %s",
 Summary:        Netscape Portable Runtime
 Name:           nspr
 Version:        %{nspr_version}
-Release:        2%{?dist}
+Release:        1%{?dist}
 License:        MPLv2.0
-URL:            http://www.mozilla.org/projects/nspr/
+URL:            http://ftp.mozilla.org/pub/nspr/releases/v${nspr_archive_version}/src
 Group:          System Environment/Libraries
 BuildRoot:      %{_tmppath}/%{name}-%{version}-root
 Conflicts:      filesystem < 3
@@ -155,6 +155,15 @@ done
 %{_mandir}/man*/*
 
 %changelog
+* Mon Aug 23 2021 Bob Relyea <rrelyea@redhat.com> - 4.32.0-1
+- Rebase to NSPR 4.32 for firefox 91
+
+* Thu Jun 17 2021 Bob Relyea <rrelyea@redhat.com> - 4.31.0-1
+- Rebase to NSPR 4.31
+
+* Thu Jun 3 2021 Bob Relyea <rrelyea@redhat.com> - 4.30.0-1
+- Rebase to NSPR 4.30
+
 * Mon Jul 20 2020 Daiki Ueno <dueno@redhat.com> - 4.25.0-2
 - Rebuild to fix wrong dist tag
 
