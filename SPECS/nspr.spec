@@ -1,4 +1,4 @@
-%global nspr_version 4.32.0
+%global nspr_version 4.34.0
 
 # The upstream omits the trailing ".0", while we need it for
 # consistency with the pkg-config version:
@@ -152,6 +152,9 @@ done
 %{_mandir}/man*/*
 
 %changelog
+* Thu Jun 2 2022 Bob Relyea <rrelyea@redhat.com> - 4.34.0-1
+- Update to NSPR 4.34
+
 * Thu Jun 17 2021 Bob Relyea <rrelyea@redhat.com> - 4.32.0-1
 - Update to NSPR 4.32
 
