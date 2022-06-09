@@ -11,7 +11,7 @@ rpm.define(string.format("nspr_archive_version %s",
 Summary:        Netscape Portable Runtime
 Name:           nspr
 Version:        %{nspr_version}
-Release:        1%{?dist}
+Release:        2%{?dist}
 License:        MPLv2.0
 URL:            http://ftp.mozilla.org/pub/nspr/releases/v${nspr_archive_version}/src
 Group:          System Environment/Libraries
@@ -26,6 +26,8 @@ Source1:        nspr-config.xml
 
 Patch1:         nspr-config-pc.patch
 Patch2:         nspr-gcc-atomics.patch
+
+Patch10:         nspr-4.34-fix-coverity-loop-issue.patch
 
 %description
 NSPR provides platform independence for non-GUI operating system 
@@ -59,6 +61,7 @@ cp ./nspr/config/nspr-config.in ./nspr/config/nspr-config-pc.in
 %patch1 -p0 -b .flags
 pushd nspr
 %patch2 -p1 -b .gcc-atomics
+%patch10 -p1 -b .coverity
 popd
 
 %build
@@ -152,6 +155,9 @@ done
 %{_mandir}/man*/*
 
 %changelog
+* Mon Jun 6 2022 Bob Relyea <rrelyea@redhat.com> - 4.34.0-2
+- Fix coverify issue in NSPR 4.34
+
 * Thu Jun 2 2022 Bob Relyea <rrelyea@redhat.com> - 4.34.0-1
 - Update to NSPR 4.34
 
