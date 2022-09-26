@@ -1,4 +1,4 @@
-%global nspr_version 4.32.0
+%global nspr_version 4.34.0
 
 # The upstream omits the trailing ".0", while we need it for
 # consistency with the pkg-config version:
@@ -11,7 +11,7 @@ rpm.define(string.format("nspr_archive_version %s",
 Summary:        Netscape Portable Runtime
 Name:           nspr
 Version:        %{nspr_version}
-Release:        1%{?dist}
+Release:        3.1%{?dist}
 License:        MPLv2.0
 URL:            http://ftp.mozilla.org/pub/nspr/releases/v${nspr_archive_version}/src
 Group:          System Environment/Libraries
@@ -27,6 +27,9 @@ Source1:        nspr-config.xml
 Patch1:         nspr-config-pc.patch
 # Upstream: https://bugzilla.mozilla.org/show_bug.cgi?id=853902
 Patch2:         nspr-561901.patch
+
+Patch10:         nspr-4.34-fix-coverity-loop-issue.patch
+Patch11:         nspr-4.34-server-passive.patch
 
 %description
 NSPR provides platform independence for non-GUI operating system 
@@ -59,6 +62,10 @@ Header files for doing development with the Netscape Portable Runtime.
 cp ./nspr/config/nspr-config.in ./nspr/config/nspr-config-pc.in
 %patch1 -p0 -b .flags
 %patch2 -p0
+pushd nspr
+%patch10 -p1 -b .coverity
+%patch11 -p1 -b .passive
+popd
 
 %build
 
@@ -155,6 +162,19 @@ done
 %{_mandir}/man*/*
 
 %changelog
+* Wed Aug 3 2022 Bob Relyea <rrelyea@redhat.com> - 4.34.0-3.1
+- Actually apply the patch in -3
+
+* Thu Jun 16 2022 Bob Relyea <rrelyea@redhat.com> - 4.34.0-3
+- return the AI_PASSIVE result so servers can connect to all
+  clients
+
+* Wed Jun 8 2022 Bob Relyea <rrelyea@redhat.com> - 4.34.0-2
+- Fix coverity issue
+
+* Thu Jun 2 2022 Bob Relyea <rrelyea@redhat.com> - 4.34.0-1
+- Rebase to NSPR 4.34 for firefox 102
+
 * Mon Aug 23 2021 Bob Relyea <rrelyea@redhat.com> - 4.32.0-1
 - Rebase to NSPR 4.32 for firefox 91
 
