@@ -1,4 +1,4 @@
-%global nspr_version 4.34.0
+%global nspr_version 4.35.0
 
 # The upstream omits the trailing ".0", while we need it for
 # consistency with the pkg-config version:
@@ -11,7 +11,7 @@ rpm.define(string.format("nspr_archive_version %s",
 Summary:        Netscape Portable Runtime
 Name:           nspr
 Version:        %{nspr_version}
-Release:        3.1%{?dist}
+Release:        1%{?dist}
 License:        MPLv2.0
 URL:            http://ftp.mozilla.org/pub/nspr/releases/v${nspr_archive_version}/src
 Group:          System Environment/Libraries
@@ -60,11 +60,11 @@ Header files for doing development with the Netscape Portable Runtime.
 # that go into nspr.pc for pkg-config.
 
 cp ./nspr/config/nspr-config.in ./nspr/config/nspr-config-pc.in
-%patch1 -p0 -b .flags
-%patch2 -p0
+%patch -P1 -p0 -b .flags
+%patch -P2 -p0
 pushd nspr
-%patch10 -p1 -b .coverity
-%patch11 -p1 -b .passive
+%patch -P10 -p1 -b .coverity
+%patch -P11 -p1 -b .passive
 popd
 
 %build
@@ -162,6 +162,10 @@ done
 %{_mandir}/man*/*
 
 %changelog
+* Wed Jun 28 2023 Frantisek Krenzelok <krenzelok.frantisek@gmail.com> - 4.35.0-1
+- Rebase to NSPR 4.35 for firefox 115
+- Move from deprecate %patchN format
+
 * Wed Aug 3 2022 Bob Relyea <rrelyea@redhat.com> - 4.34.0-3.1
 - Actually apply the patch in -3
 
